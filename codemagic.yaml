@@ -87,7 +87,6 @@ workflows:
     environment:
       flutter: stable
       xcode: latest
-      cocoapods: default
     scripts:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
@@ -95,10 +94,6 @@ workflows:
       - name: Get Flutter packages
         script: |
           flutter pub get
-      - name: Install CocoaPods dependencies
-        script: |
-          cd ios
-          pod install
       - name: Run Flutter analyzer
         script: |
           flutter analyze
