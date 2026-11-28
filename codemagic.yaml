@@ -80,8 +80,6 @@ workflows:
       google_play:
         credentials: $GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
         track: production
-        release_status: completed
-        bundle: android/app/build/outputs/bundle/release/app-release.aab
 
   # ---------------------------------------------------------------
   # 3. iOS 构建（可选；需在 Codemagic 后台配置代码签名证书/描述文件）
