@@ -1,0 +1,138 @@
+workflows:
+  # ---------------------------------------------------------------
+  # 1. Flutter 测试 + 静态分析（适合 PR / 每次推送快速反馈）
+  # ---------------------------------------------------------------
+  flutter-test-analyze:
+    name: Flutter Test & Analyze
+    max_build_duration: 30
+    environment:
+      flutter: stable
+      java: openjdk17
+    scripts:
+      - name: Enable Flutter analytics opt-out (CI)
+        script: |
+          flutter config --no-analytics
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Run Flutter analyzer
+        script: |
+          flutter analyze
+      - name: Run Flutter tests
+        script: |
+          flutter test --coverage
+    artifacts:
+      - build/coverage/lcov.info
+    caching:
+      cache_paths:
+        - $FLUTTER_ROOT/.pub-cache
+        - $HOME/.pub-cache
+
+  # ---------------------------------------------------------------
+  # 2. Android 构建 + 签名 + Google Play 发布（主流水线）
+  # ---------------------------------------------------------------
+  flutter-android-build:
+    name: Flutter Android Build & Publish
+    max_build_duration: 90
+    environment:
+      flutter: stable
+      java: openjdk17
+      cocoapods: default
+    scripts:
+      - name: Enable Flutter analytics opt-out (CI)
+        script: |
+          flutter config --no-analytics
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Run Flutter analyzer
+        script: |
+          flutter analyze
+      - name: Run Flutter tests
+        script: |
+          flutter test
+      - name: Generate app launcher icons
+        script: |
+          flutter pub run flutter_launcher_icons:main
+      - name: Configure Android signing (key.properties + keystore)
+        script: |
+          # 敏感信息来自 Codemagic 环境变量，不要硬编码或提交到 Git
+          cat > android/key.properties <<EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=./myapp.jks
+          EOF
+          # 还原签名文件（Codemagic 环境变量中需以 base64 存储 KEYSTORE_BASE64）
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/myapp.jks
+          chmod 600 android/myapp.jks
+      - name: Build Android Release APK
+        script: |
+          cd android
+          ./gradlew assembleRelease
+      - name: Build Android Release App Bundle
+        script: |
+          cd android
+          ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/apk/release/app-release.apk
+      - android/app/build/outputs/bundle/release/app-release.aab
+    publishing:
+      email:
+        recipients:
+          - $EMAIL_RECIPIENT
+      google_play:
+        credentials: $GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
+        track: production
+        release_status: completed
+        bundle: android/app/build/outputs/bundle/release/app-release.aab
+    caching:
+      cache_paths:
+        - $FLUTTER_ROOT/.pub-cache
+        - $HOME/.pub-cache
+        - $HOME/.gradle/caches
+        - $HOME/.gradle/wrapper
+
+  # ---------------------------------------------------------------
+  # 3. iOS 构建（可选；需在 Codemagic 后台配置代码签名证书/描述文件）
+  # ---------------------------------------------------------------
+  flutter-ios-build:
+    name: Flutter iOS Build
+    max_build_duration: 90
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Enable Flutter analytics opt-out (CI)
+        script: |
+          flutter config --no-analytics
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios
+          pod install
+      - name: Run Flutter analyzer
+        script: |
+          flutter analyze
+      - name: Run Flutter tests
+        script: |
+          flutter test
+      - name: Build iOS IPA (Release)
+        script: |
+          # 注意：需先在 Codemagic 工作流中配置“Code signing”（证书 + 描述文件）
+          flutter build ipa --release --export-options-plist=ios/ExportOptions.plist
+    artifacts:
+      - ios/Runner/build/ios/archive/Runner.xcarchive
+      - ios/Runner/build/ios/ipa/Runner.ipa
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_API_KEY
+        build_platform: ios
+    caching:
+      cache_paths:
+        - $FLUTTER_ROOT/.pub-cache
+        - $HOME/.pub-cache
+        - $HOME/.cocoapods
