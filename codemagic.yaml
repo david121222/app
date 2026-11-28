@@ -23,10 +23,6 @@ workflows:
           flutter test --coverage
     artifacts:
       - build/coverage/lcov.info
-    caching:
-      cache_paths:
-        - $FLUTTER_ROOT/.pub-cache
-        - $HOME/.pub-cache
 
   # ---------------------------------------------------------------
   # 2. Android 构建 + 签名 + Google Play 发布（主流水线）
@@ -86,12 +82,6 @@ workflows:
         track: production
         release_status: completed
         bundle: android/app/build/outputs/bundle/release/app-release.aab
-    caching:
-      cache_paths:
-        - $FLUTTER_ROOT/.pub-cache
-        - $HOME/.pub-cache
-        - $HOME/.gradle/caches
-        - $HOME/.gradle/wrapper
 
   # ---------------------------------------------------------------
   # 3. iOS 构建（可选；需在 Codemagic 后台配置代码签名证书/描述文件）
@@ -131,8 +121,3 @@ workflows:
       app_store_connect:
         api_key: $APP_STORE_CONNECT_API_KEY
         build_platform: ios
-    caching:
-      cache_paths:
-        - $FLUTTER_ROOT/.pub-cache
-        - $HOME/.pub-cache
-        - $HOME/.cocoapods
