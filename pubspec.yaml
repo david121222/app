@@ -1,0 +1,47 @@
+name: life_story_app
+description: Life Story AI - Flutter client for the Spring Boot /api/v1 backend. Bilingual (English default, Chinese secondary).
+publish_to: "none"
+version: 1.0.0+3
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.0
+  shared_preferences: ^2.2.3
+  # intl must stay aligned with the version pinned by flutter_localizations,
+  # otherwise the pub solver cannot resolve both (see flutter pub get).
+  intl: ^0.20.3
+  # Google Play Billing / StoreKit 内购（GOOGLE 渠道拉起购买 + 回传 purchaseToken）。
+  # 3.3.x 要求 Dart >=3.10，与本机 Flutter 3.47 / Dart 3.13 兼容。
+  in_app_purchase: ^3.3.1
+  # 6.2.x is required: record 5.x resolves record_linux to <1.0.0 (0.7.2), which no
+  # longer implements record_platform_interface 1.6.0 (missing startStream /
+  # hasPermission(request:)) and breaks Dart compilation for every platform.
+  record: ^6.2.1
+  path_provider: ^2.1.0
+  permission_handler: ^11.0.0
+  # 图片选择（故事附加图片）
+  image_picker: ^1.1.2
+  # 系统分享（社交分享故事）
+  share_plus: 13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  # Generates AppLocalizations from lib/l10n/*.arb (see l10n.yaml).
+  generate: true
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "../c2.png"
