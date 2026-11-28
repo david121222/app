@@ -103,7 +103,7 @@ workflows:
       - name: Build iOS IPA (Release)
         script: |
           # 注意：需先在 Codemagic 工作流中配置“Code signing”（证书 + 描述文件）
-          flutter build ipa --release --export-options-plist=ios/ExportOptions.plist
+          flutter build ipa --release
     artifacts:
       - ios/Runner/build/ios/archive/Runner.xcarchive
       - ios/Runner/build/ios/ipa/Runner.ipa
