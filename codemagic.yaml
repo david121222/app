@@ -85,8 +85,6 @@ workflows:
     name: "iOS Build"
     environment:
       ios_signing:
-          distribution_type: development
-          bundle_identifier: com.mpx.lifeStoryApp  # 必须写完整
           certificates:
             - "1"  # 这里填你上传证书时填的 Reference name
           provisioning_profiles:
