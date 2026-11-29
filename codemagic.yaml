@@ -83,7 +83,8 @@ workflows:
   # ---------------------------------------------------------------
   ios-workflow:
     name: "iOS App Store Build"
-
+    integrations:
+      app_store_connect: d1
     environment:
       ios_signing:
         distribution_type: app_store
@@ -122,3 +123,7 @@ workflows:
       - build/ios/ipa/*.ipa
       - build/ios/archive/*.xcarchive
       - build/ios/ipa/*.dSYM.zip
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
