@@ -86,7 +86,7 @@ workflows:
     environment:
       ios_signing:
         distribution_type: development # or: ad_hoc | development | enterprise
-        bundle_identifier: MPX
+        bundle_identifier: "1"
     scripts:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
