@@ -86,7 +86,7 @@ workflows:
     environment:
       ios_signing:
         distribution_type: development  # 如果要上架/TestFlight 就改成 app_store
-        bundle_identifier: com.mpx.lifeStoryApp  # 换成你真实的 Bundle ID
+        bundle_identifier: MPX  # 换成你真实的 Bundle ID
     scripts:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
