@@ -82,7 +82,7 @@ workflows:
   # 3. iOS 构建（可选；需在 Codemagic 后台配置代码签名证书/描述文件）
   # ---------------------------------------------------------------
   ios-workflow:
-    name: 1
+    name: "1"
     environment:
       ios_signing:
         distribution_type: development # or: ad_hoc | development | enterprise
