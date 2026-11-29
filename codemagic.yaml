@@ -85,10 +85,8 @@ workflows:
     name: "iOS Build"
     environment:
       ios_signing:
-          certificates:
-            - "1"  # 这里填你上传证书时填的 Reference name
-          provisioning_profiles:
-            - "1"  # 这里填你上传描述文件时填的 Reference name
+        distribution_type: development
+        bundle_identifier: "com.mpx.lifeStoryApp"
     scripts:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
