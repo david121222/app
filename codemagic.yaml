@@ -81,13 +81,12 @@ workflows:
   # ---------------------------------------------------------------
   # 3. iOS 构建（可选；需在 Codemagic 后台配置代码签名证书/描述文件）
   # ---------------------------------------------------------------
-  flutter-ios-build:
-    name: Flutter iOS Build
-    max_build_duration: 90
+  ios-workflow:
+    name: 1
     environment:
-      flutter: stable
-      xcode: latest
-      groups: ["1"]
+      ios_signing:
+        distribution_type: development # or: ad_hoc | development | enterprise
+        bundle_identifier: MPX
     scripts:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
@@ -103,13 +102,8 @@ workflows:
           flutter test
       - name: Build iOS IPA (Release)
         script: |
-          # 注意：需先在 Codemagic 工作流中配置“Code signing”（证书 + 描述文件）
           flutter build ipa --release
     artifacts:
       - ios/Runner/build/ios/archive/Runner.xcarchive
       - ios/Runner/build/ios/ipa/Runner.ipa
-    publishing:
-      app_store_connect:
-        api_key: $APP_STORE_CONNECT_API_KEY
-        key_id: $APP_STORE_CONNECT_KEY_ID
-        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+
