@@ -85,8 +85,12 @@ workflows:
     name: "iOS Build"
     environment:
       ios_signing:
-        distribution_type: development  # 如果要上架/TestFlight 就改成 app_store
-        bundle_identifier: MPX  # 换成你真实的 Bundle ID
+          distribution_type: development
+          bundle_identifier: com.mpx.lifeStoryApp  # 必须写完整
+          certificates:
+            - 1  # 这里填你上传证书时填的 Reference name
+          provisioning_profiles:
+            - 1  # 这里填你上传描述文件时填的 Reference name
     scripts:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
