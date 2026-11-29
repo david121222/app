@@ -82,27 +82,43 @@ workflows:
   # 3. iOS 构建（可选；需在 Codemagic 后台配置代码签名证书/描述文件）
   # ---------------------------------------------------------------
   ios-workflow:
-    name: "iOS Build"
+    name: "iOS App Store Build"
+
     environment:
       ios_signing:
-        distribution_type: development
+        distribution_type: app_store
         bundle_identifier: "com.mpx.lifeStoryApp"
+
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+
     scripts:
-      - name: Enable Flutter analytics opt-out (CI)
+      - name: Enable Flutter analytics opt-out
         script: |
           flutter config --no-analytics
+
       - name: Get Flutter packages
         script: |
           flutter pub get
+
       - name: Run Flutter analyzer
         script: |
           flutter analyze --no-fatal-infos || true
+
       - name: Run Flutter tests
         script: |
           flutter test
-      - name: Build iOS IPA (Release)
+
+      - name: Apply iOS provisioning profiles
+        script: |
+          xcode-project use-profiles
+
+      - name: Build iOS IPA
         script: |
           flutter build ipa --release
+
     artifacts:
-      - ios/Runner/build/ios/archive/Runner.xcarchive
-      - ios/Runner/build/ios/ipa/Runner.ipa
+      - build/ios/ipa/*.ipa
+      - build/ios/archive/*.xcarchive
+      - build/ios/ipa/*.dSYM.zip
