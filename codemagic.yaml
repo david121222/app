@@ -85,8 +85,8 @@ workflows:
     name: "iOS Build"
     environment:
       ios_signing:
-        distribution_type: development # or: ad_hoc | development | enterprise
-        bundle_identifier: "com.mpx.lifeStoryApp"
+        certificates:
+          - "1"
     scripts:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
@@ -106,4 +106,3 @@ workflows:
     artifacts:
       - ios/Runner/build/ios/archive/Runner.xcarchive
       - ios/Runner/build/ios/ipa/Runner.ipa
-
