@@ -88,9 +88,9 @@ workflows:
           distribution_type: development
           bundle_identifier: com.mpx.lifeStoryApp  # 必须写完整
           certificates:
-            - 1  # 这里填你上传证书时填的 Reference name
+            - "1"  # 这里填你上传证书时填的 Reference name
           provisioning_profiles:
-            - 1  # 这里填你上传描述文件时填的 Reference name
+            - "1"  # 这里填你上传描述文件时填的 Reference name
     scripts:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
