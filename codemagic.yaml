@@ -87,6 +87,7 @@ workflows:
     environment:
       flutter: stable
       xcode: latest
+      groups: 1
     scripts:
       - name: Enable Flutter analytics opt-out (CI)
         script: |
