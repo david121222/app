@@ -87,8 +87,10 @@ workflows:
       app_store_connect: d1
     environment:
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: "com.mpx.lifeStoryApp"
+        certificates:
+          - d1
+        provisioning_profiles:
+          - d1
 
       flutter: stable
       xcode: latest
