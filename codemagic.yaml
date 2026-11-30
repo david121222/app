@@ -118,9 +118,12 @@ workflows:
       - name: Build iOS IPA
         script: |
           cd ios
-          # 归档
+        # 如果文件在根目录，你需要先拷贝过来，或者直接用绝对路径 $CM_BUILD_DIR/ios/ExportOptions.plist
+        # 假设你已经把 ExportOptions.plist 提交到了 ios/ 目录下
+
           xcodebuild archive -workspace Runner.xcworkspace -scheme Runner -configuration Release -archivePath ../build/Runner.xcarchive CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=PCS42HXKAC
-          # 导出
+      
+          # 导出时使用相对路径
           xcodebuild -exportArchive -archivePath ../build/Runner.xcarchive -exportPath ../build/ipa -exportOptionsPlist ExportOptions.plist
       - name: Check IPA
         script: ls -la build/ios/ipa/
