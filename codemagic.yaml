@@ -90,22 +90,43 @@ workflows:
         distribution_type: app_store
         bundle_identifier: "com.mpx.lifeStoryApp"
 
+      flutter: stable
+      xcode: latest
+      cocoapods: default
 
     scripts:
-      # 1. 初始化钥匙串并安装证书
-      - name: Set up keychain
-        script: keychain initialize
-      - name: Add certificates
-        script: keychain add-certificates
-
-      # 2. 核心步骤：让 Codemagic 自动从苹果后台拉取描述文件，并写入 Xcode 工程
-      - name: Apply provisioning profiles
+      - name: Enable Flutter analytics opt-out
         script: |
-          xcode-project use-profiles --project ios/Runner.xcodeproj
+          flutter config --no-analytics
 
-      # 3. 直接用 xcode-project 命令打包，它会自动处理手动签名
-      - name: Build IPA
+      - name: Get Flutter packages
         script: |
-          xcode-project build-ipa \
-            --project ios/Runner.xcodeproj \
-            --scheme Runner
+          flutter pub get
+
+      - name: Run Flutter analyzer
+        script: |
+          flutter analyze --no-fatal-infos || true
+
+      - name: Run Flutter tests
+        script: |
+          flutter test
+
+      - name: Apply iOS provisioning profiles
+        script: |
+          xcode-project use-profiles
+
+      - name: Build iOS IPA
+        script: |
+          xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner
+
+      - name: Check IPA
+        script: ls -la build/ios/ipa/
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/ios/archive/*.xcarchive
+      - build/ios/ipa/*.dSYM.zip
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
