@@ -110,15 +110,19 @@ workflows:
       - name: Run Flutter tests
         script: |
           flutter test
+      - name:  Debug Signing Target
+        script: |
+            echo "Listing all xcodeproj files:"
+            find . -name "*.xcodeproj" -type d
 
       - name: Apply iOS provisioning profiles
         script: |
-          xcode-project use-profiles --project ios/Runner.xcodeproj
+          xcode-project use-profiles --project ios/*.xcodeproj
       
 
       - name: Build iOS IPA
         script: |
-          xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner --export-options-plist ios/export_options.plist
+          xcode-project build-ipa --project ios/*.xcodeproj --scheme Runner --export-options-plist ios/export_options.plist
 
       - name: Check IPA
         script: ls -la build/ios/ipa/
