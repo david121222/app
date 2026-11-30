@@ -87,10 +87,8 @@ workflows:
       app_store_connect: d1
     environment:
       ios_signing:
-        certificates:
-          - d1
-        provisioning_profiles:
-          - d1
+        distribution_type: app_store
+        bundle_identifier: "com.mpx.lifeStoryApp"
 
       flutter: stable
       xcode: latest
@@ -115,7 +113,7 @@ workflows:
 
       - name: Apply iOS provisioning profiles
         script: |
-          xcode-project use-profiles
+          xcode-project use-profiles --project ios/Runner.xcodeproj
 
       - name: Build iOS IPA
         script: |
