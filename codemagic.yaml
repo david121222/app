@@ -113,7 +113,7 @@ workflows:
 
       - name: Build iOS IPA
         script: |
-          xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner
+          xcode-project build-ipa --project ios/Runner.xcodeproj --scheme Runner --export-options-plist ios/export_options.plist
 
       - name: Check IPA
         script: ls -la build/ios/ipa/
