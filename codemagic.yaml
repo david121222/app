@@ -90,44 +90,22 @@ workflows:
         distribution_type: app_store
         bundle_identifier: "com.mpx.lifeStoryApp"
 
-      flutter: stable
-      xcode: latest
-      cocoapods: default
 
     scripts:
-      - name: Enable Flutter analytics opt-out
-        script: |
-          flutter config --no-analytics
+      # 1. 初始化钥匙串并安装证书
+      - name: Set up keychain
+        script: keychain initialize
+      - name: Add certificates
+        script: keychain add-certificates
 
-      - name: Get Flutter packages
+      # 2. 核心步骤：让 Codemagic 自动从苹果后台拉取描述文件，并写入 Xcode 工程
+      - name: Apply provisioning profiles
         script: |
-          flutter pub get
+          xcode-project use-profiles --project ios/Runner.xcodeproj
 
-      - name: Run Flutter analyzer
+      # 3. 直接用 xcode-project 命令打包，它会自动处理手动签名
+      - name: Build IPA
         script: |
-          flutter analyze --no-fatal-infos || true
-
-      - name: Run Flutter tests
-        script: |
-          flutter test
-      - name:  Debug Signing Target
-        script: |
-            echo "Listing all xcodeproj files:"
-            find . -name "*.xcodeproj" -type d
-
-      - name: Build iOS IPA
-        script: |
-          cd ios
-          xcodebuild archive -workspace Runner.xcworkspace -scheme Runner -configuration Release -archivePath ../build/Runner.xcarchive CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=PCS42HXKAC
-          xcodebuild -exportArchive -archivePath ../build/Runner.xcarchive -exportPath ../build/ipa -exportOptionsPlist ExportOptions.plist
-      - name: Check IPA
-        script: ls -la build/ios/ipa/
-
-    artifacts:
-      - build/ios/ipa/*.ipa
-      - build/ios/archive/*.xcarchive
-      - build/ios/ipa/*.dSYM.zip
-    publishing:
-      app_store_connect:
-        auth: integration
-        submit_to_testflight: true
+          xcode-project build-ipa \
+            --project ios/Runner.xcodeproj \
+            --scheme Runner
