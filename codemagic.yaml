@@ -88,7 +88,7 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.mpx.lifeStoryApp
+        bundle_identifier: "com.mpx.lifeStoryApp"
 
       flutter: stable
       xcode: latest
