@@ -95,6 +95,9 @@ workflows:
       cocoapods: default
 
     scripts:
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles --project ios/Runner.xcodeproj
+
       - name: Enable Flutter analytics opt-out
         script: |
           flutter config --no-analytics
