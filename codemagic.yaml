@@ -88,16 +88,13 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: "com.mpx.lifeStoryApp"
+        bundle_identifier: com.mpx.lifeStoryApp
 
       flutter: stable
       xcode: latest
       cocoapods: default
 
     scripts:
-      - name: Set up code signing settings on Xcode project
-        script: xcode-project use-profiles --project ios/Runner.xcodeproj
-
       - name: Enable Flutter analytics opt-out
         script: |
           flutter config --no-analytics
