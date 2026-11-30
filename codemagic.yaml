@@ -115,15 +115,13 @@ workflows:
             echo "Listing all xcodeproj files:"
             find . -name "*.xcodeproj" -type d
 
-      - name: Apply iOS provisioning profiles
-        script: |
-          xcode-project use-profiles --project ios/*.xcodeproj
-      
-
       - name: Build iOS IPA
         script: |
-          xcode-project build-ipa --project ios/*.xcodeproj --scheme Runner --export-options-plist ios/export_options.plist
-
+          cd ios
+          # 归档
+          xcodebuild archive -workspace Runner.xcworkspace -scheme Runner -configuration Release -archivePath ../build/Runner.xcarchive CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=PCS42HXKAC
+          # 导出
+          xcodebuild -exportArchive -archivePath ../build/Runner.xcarchive -exportPath ../build/ipa -exportOptionsPlist ExportOptions.plist
       - name: Check IPA
         script: ls -la build/ios/ipa/
 

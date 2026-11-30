@@ -12,5 +12,12 @@
     <true/>
     <key>compileBitcode</key>
     <false/>
+    <key>signingStyle</key>
+    <string>manual</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.mpx.lifeStoryApp</key>
+        <string>d1</string>
+    </dict>
 </dict>
 </plist>
