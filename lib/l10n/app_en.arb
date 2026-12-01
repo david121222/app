@@ -294,6 +294,8 @@
   "storyImageDelete": "Delete",
   "storyImageFailed": "Failed to add image: {error}",
   "@storyImageFailed": {"placeholders": {"error": {"type": "String"}}},
+  "storiesEmpty": "No stories yet",
+  "storiesEmptySubtitle": "Start capturing your memories today",
   "navFriends": "Friends",
   "navChat": "Chat",
   "friendsTitle": "Friends",

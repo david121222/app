@@ -4,6 +4,7 @@ import 'core/auth/auth_store.dart';
 import 'core/auth/session_guard.dart';
 import 'core/config.dart';
 import 'core/locale_controller.dart';
+import 'core/theme/app_theme.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'ui/login_page.dart';
 import 'ui/root_page.dart';
@@ -37,11 +38,7 @@ class LifeStoryApp extends StatelessWidget {
         title: 'Life Story',
         navigatorKey: navigatorKey,
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorSchemeSeed: const Color(0xFF7B5CFF),
-          useMaterial3: true,
-          fontFamily: null,
-        ),
+        theme: AppTheme.lightTheme,
         // English is the primary locale; Chinese is selectable in Profile.
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         locale: locale,

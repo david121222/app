@@ -268,6 +268,8 @@
   "storyImageDelete": "删除",
   "storyImageFailed": "添加图片失败：{error}",
   "@storyImageFailed": {"placeholders": {"error": {"type": "String"}}},
+  "storiesEmpty": "暂无故事",
+  "storiesEmptySubtitle": "开始记录你的回忆吧",
   "navFriends": "好友",
   "navChat": "聊天",
   "friendsTitle": "好友",

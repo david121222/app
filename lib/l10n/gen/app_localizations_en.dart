@@ -517,8 +517,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storiesTitle => 'Your stories';
 
   @override
-  String get storiesEmpty =>
-      'No stories yet. Tap + to write your first memory.';
+  String get storiesEmpty => 'No stories yet';
 
   @override
   String get storyNewTitle => 'New story';
@@ -813,6 +812,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String storyImageFailed(String error) {
     return 'Failed to add image: $error';
   }
+
+  @override
+  String get storiesEmptySubtitle => 'Start capturing your memories today';
 
   @override
   String get navFriends => 'Friends';

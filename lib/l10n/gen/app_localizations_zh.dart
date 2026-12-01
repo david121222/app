@@ -499,7 +499,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storiesTitle => '我的故事';
 
   @override
-  String get storiesEmpty => '还没有故事，点 + 写下第一段记忆。';
+  String get storiesEmpty => '暂无故事';
 
   @override
   String get storyNewTitle => '新建故事';
@@ -784,6 +784,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String storyImageFailed(String error) {
     return '添加图片失败：$error';
   }
+
+  @override
+  String get storiesEmptySubtitle => '开始记录你的回忆吧';
 
   @override
   String get navFriends => '好友';

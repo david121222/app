@@ -935,7 +935,7 @@ abstract class AppLocalizations {
   /// No description provided for @storiesEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No stories yet. Tap + to write your first memory.'**
+  /// **'No stories yet'**
   String get storiesEmpty;
 
   /// No description provided for @storyNewTitle.
@@ -1459,6 +1459,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to add image: {error}'**
   String storyImageFailed(String error);
+
+  /// No description provided for @storiesEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start capturing your memories today'**
+  String get storiesEmptySubtitle;
 
   /// No description provided for @navFriends.
   ///
