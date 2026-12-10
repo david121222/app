@@ -554,6 +554,36 @@ abstract class AppLocalizations {
   /// **'Purchase completed, but order confirmation failed. It will be credited automatically later.'**
   String get plansPurchaseVerifyFailed;
 
+  /// No description provided for @plansIosUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'App Store purchase is unavailable. Please try again on an iOS device.'**
+  String get plansIosUnavailable;
+
+  /// No description provided for @plansIosPurchaseCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase cancelled.'**
+  String get plansIosPurchaseCancelled;
+
+  /// No description provided for @plansIosPurchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'App Store purchase failed: {error}'**
+  String plansIosPurchaseFailed(String error);
+
+  /// No description provided for @plansIosPurchaseTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed out waiting for App Store confirmation. The order may complete shortly.'**
+  String get plansIosPurchaseTimeout;
+
+  /// No description provided for @plansIosPurchaseVerifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase completed, but order confirmation failed. It will be credited automatically later.'**
+  String get plansIosPurchaseVerifyFailed;
+
   /// No description provided for @plansWhatYouUnlock.
   ///
   /// In en, this message translates to:

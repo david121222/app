@@ -4,6 +4,7 @@ import '../core/theme/app_theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'home_page.dart';
 import 'story/stories_page.dart';
+import 'topic/today_topic_page.dart';
 import 'friends/friends_page.dart';
 import 'chat/chat_page.dart';
 import 'profile/profile_page.dart';
@@ -38,7 +39,9 @@ class _RootPageState extends State<RootPage> {
         margin: const EdgeInsets.only(bottom: 8),
         child: FloatingActionButton(
           onPressed: () {
-            setState(() => _index = 1);
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const TodayTopicPage()),
+            );
           },
           backgroundColor: AppTheme.primary,
           child: const Icon(Icons.add, color: Colors.white, size: 28),

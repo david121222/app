@@ -9,6 +9,8 @@ import '../widgets/benefit_widgets.dart';
 import '../widgets/upgrade_prompt.dart';
 import 'membership/benefits_page.dart';
 import 'topic/today_topic_page.dart';
+import 'story/stories_page.dart';
+import 'biography/biographies_page.dart';
 
 /// 首页（GET /api/v1/home + GET /api/v1/memberships/entitlements）。
 /// 美化版：左侧边栏导航 + 英雄区域 + 故事时间线 + 今日提问卡片。
@@ -64,6 +66,30 @@ class _HomePageState extends State<HomePage> {
     if (mounted) _load();
   }
 
+  /// 开始录制：进入今日选题 → 语音录入流程。
+  Future<void> _startRecording() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const TodayTopicPage()),
+    );
+    if (mounted) _load();
+  }
+
+  /// 打开故事列表。
+  Future<void> _openStories() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const StoriesPage()),
+    );
+    if (mounted) _load();
+  }
+
+  /// 打开传记（我的书）。
+  Future<void> _openBiographies() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const BiographiesPage()),
+    );
+    if (mounted) _load();
+  }
+
   /// 左侧边栏导航（桌面/平板可见）
   Widget _buildSidebar(BuildContext context, AppLocalizations l) {
     return Container(
@@ -111,10 +137,14 @@ class _HomePageState extends State<HomePage> {
           Expanded(
             child: ListView(
               children: [
-                _sidebarItem(context, l, Icons.home, 'Home', true),
-                _sidebarItem(context, l, Icons.auto_stories, 'My Stories', false),
-                _sidebarItem(context, l, Icons.mic, 'Record', false),
-                _sidebarItem(context, l, Icons.book, 'My Book', false),
+                _sidebarItem(context, l, Icons.home, 'Home', true,
+                    onTap: () => _load()),
+                _sidebarItem(context, l, Icons.auto_stories, 'My Stories', false,
+                    onTap: () => _openStories()),
+                _sidebarItem(context, l, Icons.mic, 'Record', false,
+                    onTap: () => _startRecording()),
+                _sidebarItem(context, l, Icons.book, 'My Book', false,
+                    onTap: () => _openBiographies()),
               ],
             ),
           ),
@@ -133,9 +163,10 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _sidebarItem(BuildContext context, AppLocalizations l,
-      IconData icon, String title, bool isActive) {
+      IconData icon, String title, bool isActive,
+      {VoidCallback? onTap}) {
     return InkWell(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         decoration: BoxDecoration(
@@ -224,7 +255,8 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(height: 30),
             Row(
               children: [
-                _heroButton(context, 'Start Recording', Icons.mic, onTap: () {}),
+                _heroButton(context, 'Start Recording', Icons.mic,
+                    onTap: () => _startRecording()),
                 const SizedBox(width: 12),
                 _heroButton(
                   context,

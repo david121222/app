@@ -294,6 +294,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get plansPurchaseVerifyFailed => '购买已完成，但订单确认失败，稍后会自动入账。';
 
   @override
+  String get plansIosUnavailable => 'App Store 购买不可用，请在 iOS 设备上重试。';
+
+  @override
+  String get plansIosPurchaseCancelled => '已取消购买。';
+
+  @override
+  String plansIosPurchaseFailed(String error) {
+    return 'App Store 购买失败：$error';
+  }
+
+  @override
+  String get plansIosPurchaseTimeout => '等待 App Store 确认超时，订单稍后可能自动完成。';
+
+  @override
+  String get plansIosPurchaseVerifyFailed => '购买已完成，但订单确认失败，稍后会自动入账。';
+
+  @override
   String get plansWhatYouUnlock => '会员可解锁';
 
   @override

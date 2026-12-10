@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -7,6 +9,7 @@ import '../../models/payment_channel_option.dart';
 import '../../services/membership_api.dart';
 import '../../services/payment_api.dart';
 import '../../services/play_billing_service.dart';
+import '../../services/ios_iap_service.dart';
 import '../../widgets/benefit_widgets.dart';
 import 'benefits_page.dart';
 
@@ -51,13 +54,18 @@ class _PlansPageState extends State<PlansPage> {
       final entitlements = await entitlementsFuture;
       final channels = await channelsFuture;
       if (!mounted) return;
+      // iOS: 仅保留 Apple IAP 渠道，移除 Stripe/PayPal/MOCK 等外部支付渠道，
+      // 遵循 App Store 审核指南 3.1.1（数字商品必须使用 App 内购买）。
+      final iosChannels = Platform.isIOS
+          ? channels.where((c) => c.code.toUpperCase() == 'APPLE_IAP' || c.code.toUpperCase() == 'APPLE').toList(growable: false)
+          : channels;
       setState(() {
         _plans = plans is List
             ? plans.whereType<Map<String, dynamic>>().toList(growable: false)
             : const [];
         _entitlements = entitlements;
-        _channels = channels;
-        _channel ??= _defaultChannel(channels);
+        _channels = iosChannels;
+        _channel ??= _defaultChannel(iosChannels);
         _loading = false;
       });
     } catch (e) {
@@ -69,8 +77,16 @@ class _PlansPageState extends State<PlansPage> {
     }
   }
 
-  /// 默认渠道：后端标记 recommended 且可用的那一个（生产是 Stripe，本地是 MOCK）。
+  /// 默认渠道：iOS 上优先选择 Apple IAP；其余平台按后端 recommended 可用渠道选择。
   String? _defaultChannel(List<PaymentChannelOption> channels) {
+    if (Platform.isIOS) {
+      for (final c in channels) {
+        if (c.available && (c.code.toUpperCase() == 'APPLE_IAP' || c.code.toUpperCase() == 'APPLE')) return c.code;
+      }
+      for (final c in channels) {
+        if (c.available && (c.code.toUpperCase() == 'APPLE_IAP' || c.code.toUpperCase() == 'APPLE')) return c.code;
+      }
+    }
     for (final c in channels) {
       if (c.available && c.recommended) return c.code;
     }
@@ -104,6 +120,11 @@ class _PlansPageState extends State<PlansPage> {
       );
       final orderNo = order['orderNo']?.toString() ?? '';
       final paymentUrl = order['paymentUrl']?.toString() ?? '';
+      // iOS：使用 StoreKit 内购（App Store 购买 -> completePurchase -> 上报收据入账）。
+      if (Platform.isIOS && mounted) {
+        await _buyViaIosIap(orderNo, order['payload']?.toString(), l);
+        return;
+      }
       // Stripe 等托管收银台：先把用户带到外部支付页，再轮询订单状态（§114 - §121）。
       if (paymentUrl.isNotEmpty && mounted) {
         await _showCheckoutDialog(channel, paymentUrl);
@@ -173,6 +194,56 @@ class _PlansPageState extends State<PlansPage> {
             content: Text(l.plansPurchaseVerifyFailed)));
         break;
       case PlayBillingResult.success:
+        break;
+    }
+    final latest = await _waitForPaid(orderNo, {'status': 'PENDING'});
+    if (!mounted) return;
+    final paid = latest['status']?.toString() == 'PAID';
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      backgroundColor: paid ? Colors.green : null,
+      content: Text(paid
+          ? l.plansPaymentSuccess
+          : l.plansPaymentPending(latest['status']?.toString() ?? '-')),
+    ));
+    await _load();
+  }
+
+  /// iOS StoreKit 分支：拉起内购 -> completePurchase -> 上报收据入账，
+  /// 成功（或校验待服务端回调兜底）后轮询订单真实状态（§153）。
+  Future<void> _buyViaIosIap(
+      String orderNo, String? payload, AppLocalizations l) async {
+    final outcome = await IosIapService.instance
+        .buyAndVerify(orderNo: orderNo, payload: payload);
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    switch (outcome.result) {
+      case IosIapResult.unavailable:
+        messenger.showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(l.plansIosUnavailable)));
+        return;
+      case IosIapResult.cancelled:
+        messenger.showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(l.plansIosPurchaseCancelled)));
+        return;
+      case IosIapResult.failed:
+        messenger.showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(l.plansIosPurchaseFailed(outcome.message ?? '-'))));
+        return;
+      case IosIapResult.timeout:
+        messenger.showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(l.plansIosPurchaseTimeout)));
+        return;
+      case IosIapResult.verifyFailed:
+        // 购买已成功但上报失败：提示后仍轮询——服务端回调可兜底入账。
+        messenger.showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(l.plansIosPurchaseVerifyFailed)));
+        break;
+      case IosIapResult.success:
         break;
     }
     final latest = await _waitForPaid(orderNo, {'status': 'PENDING'});

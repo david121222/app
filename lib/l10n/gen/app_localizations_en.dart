@@ -310,6 +310,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Purchase completed, but order confirmation failed. It will be credited automatically later.';
 
   @override
+  String get plansIosUnavailable =>
+      'App Store purchase is unavailable. Please try again on an iOS device.';
+
+  @override
+  String get plansIosPurchaseCancelled => 'Purchase cancelled.';
+
+  @override
+  String plansIosPurchaseFailed(String error) {
+    return 'App Store purchase failed: $error';
+  }
+
+  @override
+  String get plansIosPurchaseTimeout =>
+      'Timed out waiting for App Store confirmation. The order may complete shortly.';
+
+  @override
+  String get plansIosPurchaseVerifyFailed =>
+      'Purchase completed, but order confirmation failed. It will be credited automatically later.';
+
+  @override
   String get plansWhatYouUnlock => 'What you unlock with Premium';
 
   @override

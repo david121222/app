@@ -106,6 +106,12 @@
   "@plansPurchaseFailed": {"placeholders": {"error": {"type": "String"}}},
   "plansPurchaseTimeout": "Timed out waiting for Google Play confirmation. The order may complete shortly.",
   "plansPurchaseVerifyFailed": "Purchase completed, but order confirmation failed. It will be credited automatically later.",
+  "plansIosUnavailable": "App Store purchase is unavailable. Please try again on an iOS device.",
+  "plansIosPurchaseCancelled": "Purchase cancelled.",
+  "plansIosPurchaseFailed": "App Store purchase failed: {error}",
+  "@plansIosPurchaseFailed": {"placeholders": {"error": {"type": "String"}}},
+  "plansIosPurchaseTimeout": "Timed out waiting for App Store confirmation. The order may complete shortly.",
+  "plansIosPurchaseVerifyFailed": "Purchase completed, but order confirmation failed. It will be credited automatically later.",
   "plansWhatYouUnlock": "What you unlock with Premium",
   "plansFreeIncludes": "Free includes",
 
