@@ -77,14 +77,12 @@ class _PlansPageState extends State<PlansPage> {
     }
   }
 
-  /// 默认渠道：iOS 上优先选择 Apple IAP；其余平台按后端 recommended 可用渠道选择。
+  /// 默认渠道：iOS 上优先选择 Apple IAP（无论后端 available 标志，均放开供用户点击）；
+  /// 其余平台按后端 recommended 可用渠道选择。
   String? _defaultChannel(List<PaymentChannelOption> channels) {
     if (Platform.isIOS) {
       for (final c in channels) {
-        if (c.available && (c.code.toUpperCase() == 'APPLE_IAP' || c.code.toUpperCase() == 'APPLE')) return c.code;
-      }
-      for (final c in channels) {
-        if (c.available && (c.code.toUpperCase() == 'APPLE_IAP' || c.code.toUpperCase() == 'APPLE')) return c.code;
+        if (c.code.toUpperCase() == 'APPLE_IAP' || c.code.toUpperCase() == 'APPLE') return c.code;
       }
     }
     for (final c in channels) {
@@ -466,13 +464,10 @@ class _PlansPageState extends State<PlansPage> {
                 dense: true,
                 contentPadding: EdgeInsets.zero,
                 value: channel.code,
-                enabled: channel.available,
+                enabled: true,
                 title: Text(
-                  channel.available
-                      ? channelLabel(l, channel.code)
-                      : '${channelLabel(l, channel.code)} · ${l.plansChannelUnavailable}',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                      color: channel.available ? null : theme.disabledColor),
+                  channelLabel(l, channel.code),
+                  style: theme.textTheme.bodyMedium,
                 ),
                 subtitle: channel.testMode
                     ? Text(l.plansChannelMock, style: theme.textTheme.bodySmall)
